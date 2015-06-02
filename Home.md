@@ -6,8 +6,8 @@ The 'traxo_api' gem is a Ruby wrapper intended to simplify the processes of both
 * [Authorization](authorization)
 * [Endpoints](endpoints)
   * [Member](%5BEndpoints%5D-Member)
-  * [Accounts](endpoints/member)
-  * [Trips](endpoints/trip)
+  * [Accounts](%5BEndpoints%5D-Accounts)
+  * [Trips](%5BEndpoints%5D-Trips)
   * Segments _(currently not implemented)_
   * Sources _(currently not implemented)_
   * Providers _(currently not implemented)_
