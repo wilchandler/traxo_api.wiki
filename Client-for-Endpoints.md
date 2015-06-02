@@ -10,7 +10,7 @@ Some customization of this client is available, including formatting of response
 ***
 
 <a name="client-initialization"></a>
-## Client initialization
+## Client Initialization
 
 ### ::new(access_token, client_id, client_secret, options={}) => Traxo::Client
 Returns a Traxo::Client object which provides the methods for interacting with the API.
@@ -22,19 +22,46 @@ t.get_member # => Traxo::Member object
 
 Available options:
 * _:response_format_ =>
-  * _:body_ (__default__, Hash with symbol keys)  
-  * _:body_string_ (JSON string)  
-  * _:headers_ (Hash with symbol keys) 
-  * _:headers_string_  (JSON string)  
-  * _:code_ (Fixnum)  
-  * _:http_  (Net::HTTPResponse or subclass)  
+(see Formatting Output for details)
+  * _:body_ (__default__) 
+  * _:body_string_  
+  * _:headers_ 
+  * _:headers_string_  
+  * _:code_  
+  * _:http_  
 
 * _:errors_ =>
-  * _:raise_ (__default__, raises exception if http error occurs)
-  * _:ignore_ (returns false if http error occurs)
+(see Handling Errors for details)
+  * _:raise_ (__default__)  
+  * _:ignore_  
 
 <a name="client-formatting"></a>
 ## Formatting Output
+The output format can be changed after initialization with any of these methods (see above section for resulting classes):
+
+#### \#return_body!
+Result of (most) endpoint methods will be the JSON body as a Hash with symbolized keys or an Array (of Hashes).
+
+#### \#return_body_string!
+Result of (most) endpoint methods will be the JSON body as a String.
+
+#### \#return_headers!
+Result of (most) endpoint methods will be the response's headers as a Hash with symbolized keys.
+
+#### \#return_headers_string!
+Result of (most) endpoint methods will be the response's headers as a String (of JSON)
+
+#### \#return_code!
+Result of (most) endpoint methods will be the response's status code as a Fixnum (integer)
+
+#### \#return_http!
+This gem uses the Net::HTTP module in Ruby's standard library, so the result of (most) endpoint methods will be the raw Net::HTTPResponse (or a subclass like Net::HTTPOK).
 
 <a name="client-errors"></a>
-## Handling HTTP errors
+## Handling HTTP Errors
+
+#### \#ignore_http_errors!
+Methods will return false in the event of an HTTP error.
+
+#### \#raise_http_errors!
+Methods will raise an exception (from Ruby's Net::HTTP library) in the event of an HTTP error.
