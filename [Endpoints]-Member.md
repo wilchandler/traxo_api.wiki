@@ -1,10 +1,10 @@
 ##Member Endpoints
-### \#get_member => Traxo::Member
+### \#get_member => Hash
 Returns a Traxo::Member object with the authorizing user's Traxo information.
 
-### \#get_stream(args = {}) => Array (from parsed JSON)
+### \#get_stream(args = {}) => Array
 Returns the 'travel stream' for the authorizing user's Traxo account.  
 
 Optional argument keys:  
-* _:offset_  
+* _:offset_
 * _:limit_  
