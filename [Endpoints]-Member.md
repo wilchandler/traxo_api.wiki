@@ -1,4 +1,3 @@
-##Member Endpoints
 ### \#get_member => Hash
 Returns a Hash of properties for the authorizing user's Traxo account.
 
