@@ -50,7 +50,7 @@ __Note__: While the Traxo API (and, in turn, this gem) requires the ['state para
 #### \#exchange_request_code(code) => Hash
 Using an access code from the API, requests tokens from the Traxo API and returns the API's response as a Hash.  Response keys include 'access_token', 'expires_in', and 'refresh_token.'
 
-__Note__: As of 5/15, user authorization lasts up to one year, but each access_token only lasts 24 hours (specified with the response's 'expires_in' value). If you have a stale access_token, you should either direct your user back to reauthorize or use the __\#exchange_refresh_token__ method below with the response's 'refresh_token' value.
+__Note__: As of 05/2015, user authorization lasts up to one year, but each access_token only lasts 24 hours (specified with the response's 'expires_in' value). If you have a stale access_token, you should either direct your user back to reauthorize or use the __\#exchange_refresh_token__ method below with the response's 'refresh_token' value.
 
-#### \#exchange_refresh_token => Hash
+#### \#exchange_refresh_token(code) => Hash
 Using a refresh token, requests new tokens from the Traxo API and returns the API's response as a Hash.  Response keys include 'access_token', 'expires_in', and 'refresh_token.'
