@@ -34,7 +34,7 @@ Optional argument keys:
 _:segments_ (boolean, include travel segments or not)
 
 ```ruby
-t.get_trip(123456, segments: false) => {...}
+t.get_trip(123456, segments: false) # => {...}
 ```
 
 ### \#get_current_trip(args={})
@@ -54,7 +54,7 @@ Optional argument keys:
 
 ```ruby
 args = { segments: true, privacy: 'Buddies Only', purpose: 'Business' }
-t.get_upcoming_trips(args) =>  [ {...}, ... ]
+t.get_upcoming_trips(args) # => [ {...}, ... ]
 ```
 
 
@@ -105,7 +105,7 @@ _Optional argument keys include all of the required and optional keys of \#creat
 
 ```ruby
 args = { end_datetime: '2015-12-25', headline: 'Bad times in the Rock. :(' }
-t.update_trip(123456, args) => { ... }
+t.update_trip(123456, args) # => { ... }
 ```
 
 ### \#delete_trip(id)
