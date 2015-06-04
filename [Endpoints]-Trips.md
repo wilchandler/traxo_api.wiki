@@ -112,5 +112,5 @@ t.update_trip(123456, args) => { ... }
 Deletes the user's trip with the given ID.
 
 ```ruby
-t.delete_trip(123456)
+t.delete_trip(123456) # => true
 ```
