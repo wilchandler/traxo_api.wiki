@@ -64,8 +64,30 @@ This gem uses the Net::HTTP module in Ruby's standard library, so the result of 
 #### \#ignore_http_errors!
 CRUD methods will ignore HTTP errors, but these errors will still be accessible via the response (whether that be the JSON body or some other format).
 
+```ruby
+t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
+
+# receive error response from API
+# (assuming client configured to receive parsed body)
+t.get_trip(-1) # => {"code"=>404, "error"=>"not_found", "error_description"=>"...", ...} 
+```
+
 #### \#raise_http_errors!
 CRUD methods will raise an exception (from Ruby's Net::HTTP library) in the event of an HTTP error.
 
+```ruby
+t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
+
+# receive error response from API
+t.get_trip(-1) # EXCEPTION RAISED!
+```
+
 #### \#return_false_if_http_errors!
 CRUD methods will return false in the event of an HTTP error.
+
+```ruby
+t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
+
+# receive error response from API
+t.get_trip(-1) # => false
+```
