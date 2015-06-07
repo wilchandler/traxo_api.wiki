@@ -9,7 +9,7 @@ The 'traxo_api' gem is a Ruby wrapper intended to simplify the processes of both
   * [Accounts](%5BEndpoints%5D-Accounts)
   * [Trips](%5BEndpoints%5D-Trips)
   * Segments
-    * [Air](%5BEndpoints%5D-Segments---Air)
+    * [Air](%5BEndpoints%5D-Segments,-Air)
     * Activity _(currently not implemented)_
     * Car _(currently not implemented)_
     * Hotel _(currently not implemented)_
