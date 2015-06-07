@@ -32,8 +32,9 @@ Available options:
 
 * _:errors_ =>
 (see Handling Errors for details)
-  * _:raise_ (__default__)  
-  * _:ignore_  
+  * _:ignore_ (__default__)  
+  * _:raise_  
+  * _:bool_  
 
 <a name="client-formatting"></a>
 ## Formatting Output
@@ -61,7 +62,10 @@ This gem uses the Net::HTTP module in Ruby's standard library, so the result of 
 ## Handling HTTP Errors
 
 #### \#ignore_http_errors!
-Methods will return false in the event of an HTTP error.
+CRUD methods will ignore HTTP errors, but these errors will still be accessible via the response (whether that be the JSON body or some other format).
 
 #### \#raise_http_errors!
-Methods will raise an exception (from Ruby's Net::HTTP library) in the event of an HTTP error.
+CRUD methods will raise an exception (from Ruby's Net::HTTP library) in the event of an HTTP error.
+
+#### \#return_false_if_http_errors!
+CRUD methods will return false in the event of an HTTP error.
