@@ -68,6 +68,8 @@ _This is the default behavior._
 ```ruby
 t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
 
+# Client ignores errors by default
+
 # receive error response from API
 # (assuming client configured to receive parsed body)
 t.get_trip(-1) # => {"code"=>404, "error"=>"not_found", "error_description"=>"...", ...} 
@@ -78,6 +80,7 @@ CRUD methods will raise an exception (from Ruby's Net::HTTP library) in the even
 
 ```ruby
 t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
+t.raise_http_errors!
 
 # receive error response from API
 t.get_trip(-1) # EXCEPTION RAISED!
@@ -88,6 +91,7 @@ CRUD methods will return false in the event of an HTTP error.
 
 ```ruby
 t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
+t.return_false_if_http_errors!
 
 # receive error response from API
 t.get_trip(-1) # => false
