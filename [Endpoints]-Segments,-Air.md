@@ -1,4 +1,6 @@
-###get_air_segments(args={}) # => Array
+_Note: Example return values assume that the client is configured to use the default response format (body parsed into Hash or Array)_
+
+### \#get_air_segments(args={})
 Retrieves a collection of the user's air segments (flights).
 
 Optional argument keys:
@@ -13,7 +15,7 @@ args = { status: 'Active', start: '2015-06-07', end: '2015-07-07' }
 t.get_air_segments(args)
 ```
 
-###get_air_segment(id) # => Hash
+### \#get_air_segment(id)
 Retrieves the user's air segment (flight) with the corresponding ID
 
 ```ruby
@@ -22,7 +24,7 @@ t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
 t.get_air_segment(123456)
 ```
 
-###create_air_segment(args) # => Hash
+### \#create_air_segment(args)
 Creates an air segment on Traxo for the authorized user
 
 Required argument keys:
@@ -67,7 +69,7 @@ args = {
 t.create_air_segment(args)
 ```
 
-###update_air_segment(id, args) # => Hash
+### \#update_air_segment(id, args)
 Updates the authorized user's air segment with the given ID to have the provided arguments
 
 _Optional argument keys include the required and optional argument keys of #create_air_segment_
@@ -79,11 +81,11 @@ t.create_air_segment(12346, args)
 ```
 
 
-###delete_air_segment(id, args) # => Boolean
+###delete_air_segment(id, args)
 Deletes the authorized user's air segment with the given ID
 
 ```ruby
 t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
 
-t.delete_air_segment(123456)
+t.delete_air_segment(123456) # => {}
 ```
