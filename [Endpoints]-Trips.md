@@ -1,4 +1,4 @@
-_Note: Example return values assume that the client is configured to use the default response format (body parsed into Hash)_
+_Note: Example return values assume that the client is configured to use the default response format (body parsed into Hash or Array)_
 
 ### \#get_trips(args={})
 Retrieves a collection of the user's trips matching the given parameters.  
