@@ -77,7 +77,7 @@ Result of endpoint methods will be the response's headers as a String (of JSON)
 t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
 t.return_headers!
 
-t.get_trip(123456) # => { content_type: "application/json; charset=UTF-8", ... }
+t.get_trip(123456) # => "{\"content-type\":\"text/html\"..." 
 ```
 
 #### \#return_code!
