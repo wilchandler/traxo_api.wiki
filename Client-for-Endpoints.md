@@ -38,25 +38,67 @@ Available options:
 
 <a name="client-formatting"></a>
 ## Formatting Output
-The output format can be changed after initialization with any of these methods (see above section for resulting classes):
+The output format can be changed after initialization with any of these methods:
 
 #### \#return_body!
-Result of (most) endpoint methods will be the JSON body as a Hash with symbolized keys or an Array (of Hashes).
+Result of endpoint methods will be the JSON body as a Hash with symbolized keys or an Array (of Hashes).  Note that an empty Hash (which is a _truthy_ value) will be returned for successful delete methods.
+
+```ruby
+t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
+
+# This is the default behavior
+t.get_trip(123456) # => { id: "123456", ... }
+```
 
 #### \#return_body_string!
-Result of (most) endpoint methods will be the JSON body as a String.
+Result of endpoint methods will be the JSON body as a String. Note that an empty String (which is a _truthy_ value) will be returned for successful delete methods.
+
+```ruby
+t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
+t.return_body_string!
+
+t.get_trip(123456) # => "{\"id\":\"643082\", ..."
+```
 
 #### \#return_headers!
-Result of (most) endpoint methods will be the response's headers as a Hash with symbolized keys.
+Result of endpoint methods will be the response's headers as a Hash with symbolized keys.
+
+```ruby
+t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
+t.return_headers!
+
+t.get_trip(123456) # => { content_type: "application/json; charset=UTF-8", ... }
+```
 
 #### \#return_headers_string!
-Result of (most) endpoint methods will be the response's headers as a String (of JSON)
+Result of endpoint methods will be the response's headers as a String (of JSON)
+
+```ruby
+t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
+t.return_headers!
+
+t.get_trip(123456) # => { content_type: "application/json; charset=UTF-8", ... }
+```
 
 #### \#return_code!
-Result of (most) endpoint methods will be the response's status code as a Fixnum (integer)
+Result of endpoint methods will be the response's status code as a Fixnum (integer)
 
-#### \#return_http!
+```ruby
+t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
+t.return_code!
+
+t.get_trip(123456) # => 200
+```
+
+#### \#return_http_object!
 This gem uses the Net::HTTP module in Ruby's standard library, so the result of (most) endpoint methods will be the raw Net::HTTPResponse (or a subclass like Net::HTTPOK).
+
+```ruby
+t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
+t.return_http_object!
+
+t.get_trip(123456) # => #<Net::HTTPOK 200 OK readbody=true>
+```
 
 <a name="client-errors"></a>
 ## Handling HTTP Errors
