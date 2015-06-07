@@ -12,7 +12,7 @@ Optional argument keys:
 t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
 
 args = { status: 'Active', start: '2015-06-07', end: '2015-07-07' }
-t.get_air_segments(args)
+t.get_air_segments(args) # => [{...}, {...}, ...]
 ```
 
 ### \#get_air_segment(id)
@@ -21,7 +21,7 @@ Retrieves the user's air segment (flight) with the corresponding ID
 ```ruby
 t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
 
-t.get_air_segment(123456)
+t.get_air_segment(123456) # => { id: "123456", ... }
 ```
 
 ### \#create_air_segment(args)
@@ -66,7 +66,7 @@ args = {
   first_name: 'Wil',
   last_name: 'Chandler'
 }
-t.create_air_segment(args)
+t.create_air_segment(args) # => { id: "123456", ... }
 ```
 
 ### \#update_air_segment(id, args)
@@ -77,7 +77,7 @@ _Optional argument keys include the required and optional argument keys of #crea
 t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
 
 args = { airline: 'Southwest Airlines' }
-t.create_air_segment(12346, args)
+t.create_air_segment(12346, args) # => { id: "123456", ... }
 ```
 
 
