@@ -77,7 +77,7 @@ _Optional argument keys include the required and optional argument keys of #crea
 t = Traxo::Client.new('ACCESS_TOKEN', 'CLIENT_ID', 'CLIENT_SECRET')
 
 args = { airline: 'Southwest Airlines' }
-t.create_air_segment(12346, args) # => { id: "123456", ... }
+t.update_air_segment(12346, args) # => { id: "123456", ... }
 ```
 
 
